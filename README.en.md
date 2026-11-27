@@ -1,0 +1,99 @@
+# Edit by talking
+
+[![Edit by talking](guia/assets/banner-en.jpg)](https://inematds.github.io/edita-conversando/guia/en/)
+
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
+
+## What it is
+
+A free kit for editing your recording by talking to the AI, without losing control. It is for people who record themselves
+talking to the camera (creators, teachers, small businesses) and lose hours cutting pauses and repeated sentences. The AI
+shows a plan with the timing of each cut, you approve it item by item, get the draft with captions, ask for a targeted fix
+and open the project in your editor. You need a computer and Codex or Claude Code; the video never leaves your machine.
+
+You record, you speak with pauses and repeat sentences, and editing eats up your evening. Now you can **ask for the edit
+in plain language**: the agent shows you a **timed plan before cutting**, you approve it, get the draft with captions, ask
+for **one targeted fix** and open the **editable project** for the final adjustments. This is the method of the official
+CapCut plugin for Codex, and this kit does the same **for free, on your computer**, with any agent (Codex, Claude Code)
+or by hand.
+
+## 📖 User guide
+
+Full guide (landing page + step by step): **https://inematds.github.io/edita-conversando/guia/en/**
+
+## The method in 5 steps
+
+| step | you | the agent / the kit |
+|---|---|---|
+| 1. Request | say what to KEEP, what to REMOVE and what to PRESERVE | transcribes with word-level timestamps |
+| 2. Plan | read the timed plan | `editar.py plano` → `plano.md` (pauses, filler words, repeated sentences, with reasons) — **nothing cut** |
+| 3. Approval | approve, reject whatever is wrong | `editar.py aprovar --recusar 5,9` → `aplicar` → draft + captions with highlighting |
+| 4. Targeted revision | ask for ONE change | `editar.py revisar --restaurar-depois "trecho"` → only that item comes back |
+| 5. Editable project | open it in your editor and adjust by hand | `editar.py exportar` → `projeto.mlt` (Shotcut/Kdenlive) + `projeto.edl` (DaVinci/Premiere) + `.srt` |
+
+Ready-made prompts for each step: [`prompts/PROMPTS.md`](prompts/PROMPTS.md) (in Portuguese).
+
+## Start by pasting this into your agent (opened in the video's folder)
+
+```text
+Leia o repositório https://github.com/inematds/edita-conversando (README, prompts/PROMPTS.md e ferramentas/editar.py).
+Copie ferramentas/editar.py para esta pasta. Transcreva o meu vídeo com tempo por palavra (Whisper local, saída words.json),
+rode o passo "plano" e me mostre o plano.md. NÃO corte nada até eu aprovar.
+```
+
+## The real simulation (27/11/2026)
+
+A 2:12 camera recording, unscripted, talking about a tornado warning:
+
+| stage | result |
+|---|---|
+| proposed plan | 21 changes: 16 pauses (0.6 to 2.9 s) and 5 "filler words" |
+| approval | the 5 "filler words" were the article **"um"** (in Portuguese, "um" is the article "a/an": "um tornado", "um alerta") → **rejected** |
+| draft v1 | **2:12.5 → 1:55.1** (−17.5 s), captions with highlighting, 7 s of processing |
+| targeted revision | "devolve a pausa depois de *eu levanto essa questão*" (bring back the pause after that phrase) → only that item came back → 1:57.4 |
+| editable project | 16 segments in `projeto.mlt` and `projeto.edl`, `.srt` captions |
+
+If the cut had been automatic, with no plan, the video would have lost five instances of "um" in the middle of sentences.
+**That is why the plan comes before the cut.** The kit was fixed after this (v0.1.1: "um" only counts as a filler word in
+English). Everything is in [`exemplos/simulacao/`](exemplos/simulacao/) (in Portuguese).
+
+## Technical setup
+
+### Requirements
+
+- `ffmpeg` and Python 3 (no extra libraries);
+- a transcript with word-level timestamps (`words.json` or Whisper's JSON with `segments[].words`).
+
+### Tests
+
+`python3 -m unittest discover -s tests` → 14 tests (plan, approval, rejection, revision that changes a single item, captions
+that follow the cut, highlighting, MLT/EDL project and a real video generated and cut by ffmpeg).
+
+### Commands
+
+```bash
+python3 ferramentas/editar.py plano     words.json --video bruto.mp4 [--lingua pt|es|en]
+python3 ferramentas/editar.py aprovar   plano.json [--recusar 5,9]
+python3 ferramentas/editar.py aplicar   plano.json --destacar "termo 1,termo 2"
+python3 ferramentas/editar.py revisar   plano.json --restaurar-depois "trecho da fala"   # ou --restaurar N
+python3 ferramentas/editar.py exportar  plano.json [--fps 30]
+```
+
+Transcription with word-level timestamps (example with Whisper): `whisper bruto.mp4 --language pt --word_timestamps True --output_format json`.
+
+## The process, from start to finish
+
+1. 🧠 You: the request (keep, remove, preserve) — `prompts/PROMPTS.md` §1.
+2. ⚙️ Transcription with word-level timestamps → `words.json`.
+3. ⚙️ `editar.py plano` → `plano.md` (nothing cut).
+4. 🧠 You: `editar.py aprovar [--recusar …]`.
+5. ⚙️ `editar.py aplicar` → `rascunho-v1.mp4` + `.srt` + `.ass`.
+6. 🧠 You: targeted fix → `editar.py revisar` → `aplicar` again.
+7. ⚙️ `editar.py exportar` → `projeto.mlt` + `projeto.edl`.
+
+## Limitations
+
+See [`LIMITES.md`](LIMITES.md) (in Portuguese): the CapCut plugin was not tested here; opening the `.mlt`/`.edl` files in
+editors was not tested on this machine; the repeated-sentence detector only looks at neighboring sentences.
+
+MIT License · open and free content from **[inema.club](https://inema.club)**.

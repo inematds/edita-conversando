@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mlt LC_NUMERIC="C" version="7.0.0" title="editar-conversando" producer="main_bin">
+  <profile description="automatic" frame_rate_num="30" frame_rate_den="1" progressive="1"/>
+  <producer id="bruto">
+    <property name="resource">bruto.mp4</property>
+  </producer>
+  <playlist id="main_bin">
+    <property name="xml_retain">1</property>
+    <entry producer="bruto"/>
+  </playlist>
+  <playlist id="playlist0">
+    <entry producer="bruto" in="00:00:00.000" out="00:00:04.305"/>
+    <entry producer="bruto" in="00:00:05.355" out="00:00:12.285"/>
+    <entry producer="bruto" in="00:00:12.915" out="00:00:30.765"/>
+    <entry producer="bruto" in="00:00:31.265" out="00:00:40.325"/>
+    <entry producer="bruto" in="00:00:41.055" out="00:00:50.800"/>
+    <entry producer="bruto" in="00:00:51.220" out="00:00:53.565"/>
+    <entry producer="bruto" in="00:00:55.395" out="00:01:01.285"/>
+    <entry producer="bruto" in="00:01:02.355" out="00:01:11.525"/>
+    <entry producer="bruto" in="00:01:12.955" out="00:01:19.045"/>
+    <entry producer="bruto" in="00:01:20.655" out="00:01:22.320"/>
+    <entry producer="bruto" in="00:01:23.140" out="00:01:28.360"/>
+    <entry producer="bruto" in="00:01:29.040" out="00:01:52.805"/>
+    <entry producer="bruto" in="00:01:53.575" out="00:01:55.245"/>
+    <entry producer="bruto" in="00:01:55.735" out="00:02:02.245"/>
+    <entry producer="bruto" in="00:02:04.655" out="00:02:09.480"/>
+    <entry producer="bruto" in="00:02:10.220" out="00:02:12.499"/>
+  </playlist>
+  <tractor id="tractor0">
+    <track producer="playlist0"/>
+  </tractor>
+</mlt>

@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<!--
+  Guía (ES) del kit "Editar conversando". Versiones: ../ (PT) y ../en/. Números: sección #prova (simulación del 27/11/2026).
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editar conversando: plan con tiempos antes del corte, tú apruebas</title>
+<meta name="description" content="Kit gratis de INEMA. Pides la edición del video en tus palabras, la IA muestra el plan con el tiempo de cada corte, tú apruebas, recibes el borrador con subtítulos, pides una corrección puntual y abres el proyecto en tu editor.">
+<meta property="og:title" content="Editar conversando">
+<meta property="og:description" content="Plan con tiempos antes del corte. Tú apruebas. Kit gratis en inema.club, directo en internet.">
+<meta property="og:image" content="https://inematds.github.io/edita-conversando/guia/assets/banner-es.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206;      /* amarelo como preenchimento + letra sobre ele */
+    --amb-t:#FACC15;                      /* amarelo como letra: só no escuro */
+    --link:#FACC15; --foco:#FACC15;
+    --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo: só a marca e o idioma */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO: o teste dos 5 segundos acontece aqui */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:40px;padding-bottom:56px}
+  .hero h1{letter-spacing:-.03em}
+  .nome{display:inline-block;font:800 .9375rem/1.2 Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px}
+  body.light .nome{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .25em}
+  .manchete{display:block;font-size:clamp(2.3rem,5.2vw,3.6rem);font-weight:800;line-height:1.04}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.09rem,1.5vw,1.22rem);line-height:1.55;margin-top:18px;max-width:33em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem;color:var(--txt)}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em;color:var(--txt)}
+
+  /* caixa de imagem que ainda não existe */
+  .ph{margin:0;border:1.5px dashed var(--dash);border-radius:16px;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(127,127,150,.07) 14px 28px),var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px;color:var(--mut)}
+  .ph svg{width:26px;height:26px}
+  .ph b{font:600 .8125rem/1.35 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--txt)}
+  .ph span{font-size:.9rem;line-height:1.4;max-width:26em}
+  .antesdepois{padding:0;aspect-ratio:4/3;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:0;overflow:hidden}
+  .antesdepois .lado{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px;text-align:left}
+  .antesdepois .lado + .lado{border-left:1.5px dashed var(--dash);background:rgba(250,204,21,.06)}
+  .antesdepois .rot{font:800 .8125rem Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--txt)}
+  .antesdepois .lado span{font-size:.9rem;max-width:none}
+  .antesdepois .selo{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:86%;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--dash);border-radius:12px;padding:12px 16px}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:38em}
+
+  /* passos: todos com a mesma forma */
+  .passos{margin-top:34px;display:grid;gap:16px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+  .passo > *{min-width:0}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.vigia{background:var(--fill);border-color:var(--fill);color:var(--tinta)}   /* o programa do kit */
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}            /* a IA: outra peça, outra cor */
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+  .ph-passo{aspect-ratio:4/3}
+  .dica{grid-column:1/-1;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px}
+  .dica b{font-family:Sora,sans-serif;font-weight:600}
+
+  /* vídeos: dois curtos, em pé */
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,230px));gap:16px;margin-top:26px}
+  .ph-short{aspect-ratio:9/16;padding:14px}
+
+  /* precisa / não faz */
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .depois{margin-top:18px;color:var(--mut);font-size:.97rem;display:grid;gap:6px}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  /* fecho */
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:34px;padding-bottom:48px}
+    .antesdepois{aspect-ratio:16/10}
+    .passo{grid-template-columns:1fr;gap:18px}
+    .ph-passo{aspect-ratio:16/9}
+    .duas{grid-template-columns:1fr}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .nome{margin-bottom:12px;font-size:.875rem}
+    .antesdepois{aspect-ratio:4/3} .antesdepois .selo{top:30%}
+    .lead{margin-top:16px}
+    .cta{margin-top:20px} .cta .btn{flex:1 1 auto}
+    .fatos{margin-top:20px}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .tag{margin-top:0}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .ph-short{padding:10px}
+    .pedido-barra .btn{width:100%}
+  }
+  /* ===== v2 completo: o que voltou ===== */
+  :root{--azul:#3B9EFF}
+  body.light{--azul:#0b63c4}
+  .topo .wrap{flex-wrap:wrap}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut);font-weight:600}
+  .menu a:hover{color:var(--txt)}
+  /* nome forte: VIGIA grande em azul (regra V11 do banner) + o nome do kit */
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .vigia{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(1.1rem,2vw,1.35rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{font-size:clamp(2.1rem,4.6vw,3.2rem)}
+  .banner{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .banner img,.largo img,.pub img{display:block;width:100%;height:auto}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+  /* passos sem imagem: uma coluna */
+  .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .passo{grid-template-columns:1fr;display:block}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  /* três jeitos */
+  .jeitos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+  .jeito{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+  .jeito:first-child{border-color:var(--fill)}
+  .jeito .num{font:600 .75rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jeito h3{font-size:1.35rem;font-weight:800}
+  .jeito .bom{font-weight:600}
+  .jeito p{font-size:.97rem}
+  .jeito .origem{margin-top:auto;color:var(--mut);font-size:.88rem}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash);color:var(--txt)}
+  .tabela-wrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;color:var(--mut);white-space:nowrap}
+  /* silêncio / bilhete */
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .mut{color:var(--mut);font-size:.97rem}
+  .partes{margin:12px 0 0;padding-left:1.3em;display:grid;gap:8px}
+  .bloco .lista{margin:8px 0 12px}
+  /* vídeos */
+  .videos{grid-template-columns:repeat(2,minmax(0,260px))}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+  /* prova */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.2rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+  #prova .sub{margin-top:20px;max-width:52em;font-size:.93rem}
+  @media (max-width:900px){
+    .publicos,.jeitos{grid-template-columns:1fr}
+    .passos{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+  }
+  @media (max-width:480px){
+    .numeros{grid-template-columns:1fr}
+    .videos{grid-template-columns:1fr 1fr}
+  }
+  .largo.m{max-width:760px}
+  /* topo: a imagem da direita ocupa a altura do texto, sem flutuar */
+  .hero .wrap{align-items:stretch}
+  .hero-img{display:flex}
+  .hero-img img{width:100%;height:100%;object-fit:cover}
+  .largo.topo-sec{margin:0 0 40px}
+  @media (max-width:900px){ .hero-img img{height:auto;aspect-ratio:3/2} }
+  .diag{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 10px 6px;position:relative}
+  .diag svg{width:100%;height:auto;display:block}
+  .diag .ctl{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 8px;font:600 .78rem Sora;color:var(--mut)}
+  .diag .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora;cursor:pointer}
+  .diag .ctl button:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+  .nd rect{fill:var(--nd);stroke:var(--line);stroke-width:1.5;transition:fill .35s,stroke .35s}
+  .nd.on rect{fill:var(--ndon);stroke:var(--amb)}
+  .nd.wait rect{stroke:var(--amb);stroke-dasharray:6 5}
+  .nd .t{font:700 15px Sora,sans-serif;fill:var(--txt)}
+  .nd .s{font:400 12.5px Inter,sans-serif;fill:var(--mut)}
+  .lnk{stroke:var(--mut);stroke-width:2;opacity:.45;stroke-dasharray:3 5}
+  .lb{font:600 11.5px Sora,sans-serif;fill:var(--mut)}
+  .ping{font:700 12px Sora,sans-serif;fill:var(--amb)}
+  body.light .ping{fill:#854d0e}
+  .tok{fill:var(--amb)} body.light .tok{fill:#EAB308}
+  .ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}
+  .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}  /* v2.2: duas imagens à direita no topo (banner ao lado do título, hero ao lado do botão) */
+  :root{--amb:#FACC15;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
+  body.light{--amb:#a16207;--bad:#A83426;--nd:#ffffff;--ndon:#FEF9C3}
+  .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:center}
+  .h-top{grid-area:top}.h-bot{grid-area:bot}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+  .h-bot .lead{margin-top:0}
+  /* fluxo do vigia ao lado dos 4 passos */
+  .fluxo{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;margin-top:30px;align-items:start}
+  .fluxo-diag{position:sticky;top:16px}
+  .fluxo .passos{margin-top:0;grid-template-columns:1fr}
+  .legenda{color:var(--mut);font-size:.85rem;margin-top:8px;text-align:center}
+  .jeito .diag{margin-bottom:6px}
+  .ver-fluxo{font:600 .85rem Sora,sans-serif;text-decoration:none}
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1"}
+    .fluxo{grid-template-columns:1fr}
+    .fluxo-diag{position:static;max-width:380px;margin:0 auto;width:100%}
+  }
+  /* v2.3 */
+  .hero .wrap{align-items:start}
+  .h-top .lead{margin-top:18px}
+  .h-bot{align-self:start}
+  .hero .f1{align-self:start}
+  .hero .f2{align-self:start}
+  .fluxo-baixo{max-width:420px;margin:26px auto 0}
+  .passos{grid-template-columns:1fr !important;max-width:860px}
+  .kicker{font:800 .8rem Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--amb-t);margin-bottom:10px}
+  .kicker-s{font:700 .78rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:10px;text-align:center}
+  .diags3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .questao .sub{margin-top:12px}
+  @media (max-width:900px){
+    .diags3{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+  }
+  /* v2.4: respiro */
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+  .largo.topo-sec{margin:0}
+  #jeitos .jeitos{gap:24px;margin-top:32px}
+  #jeitos .tabela-wrap{margin-top:48px}
+  #jeitos .kicker-s{margin-top:56px !important;margin-bottom:16px}
+  #jeitos .diags3{gap:24px}
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+  /* v2.5 */
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:340px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .origem{color:var(--mut);font-size:.9rem}
+  .jl-txt .analogia{margin-top:4px}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+  @media (max-width:900px){.jeito-l{grid-template-columns:1fr}.jl-diag{max-width:380px;width:100%;margin:0 auto}}
+</style>
+</head>
+<body>
+
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones">
+    <a href="#jeitos">2 caminos</a><a href="#importantes">Cuestiones</a><a href="#comecar">En la práctica</a><a href="#video">Videos</a><a href="#prova">Medido</a>
+  </nav>
+  <span class="lang" aria-label="Idioma">
+    <a href="../">PT</a>
+    <a href="../en/">EN</a>
+    <a class="on" href="../es/" aria-current="true">ES</a>
+  </span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="h-top">
+    <h1>
+      <span class="marcao"><span class="vigia">Editar</span> <span class="esp">conversando</span></span><span class="vh">: </span>
+      <span class="manchete"><span class="l">Pides la edición en tus palabras.</span> <span class="l">La IA muestra cada corte antes de cortar.</span> <span class="l"><em>Tú apruebas y decides.</em></span></span>
+    </h1>
+    <p class="lead">Deja de pasarte la noche cortando pausas y frases repetidas. Dices qué mantener y qué quitar. La IA muestra el plan de edición con el tiempo de cada corte y espera tu sí. Después recibes el borrador con subtítulos, pides una corrección puntual y abres el proyecto en tu editor.</p>
+  </div>
+  <figure class="f2"><img src="../assets/banner-es.jpg" alt="Editar conversando: plan con tiempos antes del corte, tú apruebas" width="1400" height="788"></figure>
+  <div class="h-bot">
+    <div class="cta">
+      <a class="btn" href="#comecar">Copiar el pedido y empezar
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="btn ghost" href="#video">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Ver los videos</a>
+    </div>
+    <ul class="fatos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kit gratis y abierto. Sin saber programar: pegas un pedido.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Necesitas una computadora y Codex o Claude Code. El video no sale de tu máquina.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Medido en una grabación real: 2:12 pasaron a 1:57, y el plan mostró 5 cortes equivocados antes de cortar.</span></li>
+    </ul>
+  </div>
+  <figure class="f1"><img src="../assets/hero.jpg" alt="Cámara y monitor de video listos para grabar" width="1100" height="734"></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+  <p class="kicker">En una frase</p>
+  <p class="frase"><strong>Quieres grabar una vez, a tu manera, y recibir el video limpio sin perder la noche en la línea de tiempo y sin perder el control.</strong> Este kit gratuito enseña el método de editar conversando con la IA, el mismo del plugin oficial de CapCut para Codex, y trae una herramienta lista que lo hace en tu computadora:</p>
+  <ul class="tres-j">
+    <li><b>el pedido</b>: qué mantener, qué quitar y qué conservar;</li>
+    <li><b>el plan con tiempos</b>: cada corte con inicio, fin y motivo, antes de cortar;</li>
+    <li><b>la aprobación</b>: aceptas o rechazas ítem por ítem;</li>
+    <li><b>la corrección puntual</b>: cambia una decisión y mantiene el resto;</li>
+    <li><b>el proyecto editable</b>: se abre en tu editor para el ajuste fino.</li>
+  </ul>
+  <p class="mut">El plan es el centro del método: nada se corta sin tu sí.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+  <p class="kicker">Para quién</p>
+  <h2>Es para ti si…</h2>
+  <div class="publicos">
+    <article class="pub"><img src="../assets/quem-criador.jpg" alt="Creador de contenido revisa la edición en el portátil por la noche" loading="lazy" width="760" height="506">
+      <h3>Grabas hablando a la cámara</h3>
+      <p>Grabas sin guion, con pausas y frases repetidas. Quieres un video más ágil, con subtítulos, sin pasar horas cortando. Y quieres seguir sonando como tú.</p>
+      <p class="usa">Usas: <b>el plan y la corrección puntual</b></p></article>
+    <article class="pub"><img src="../assets/quem-professor.jpg" alt="Profesora revisa una clase grabada en el portátil" loading="lazy" width="760" height="506">
+      <h3>Grabas clases</h3>
+      <p>En una clase, algunas pausas ayudan al alumno a pensar. El plan muestra cada una antes de quitarla, y tú decides cuáles se quedan.</p>
+      <p class="usa">Usas: <b>la aprobación ítem por ítem</b></p></article>
+    <article class="pub"><img src="../assets/quem-negocio.jpg" alt="Dueño de una tienda graba un video de producto con el celular" loading="lazy" width="760" height="506">
+      <h3>Tienes un pequeño negocio</h3>
+      <p>Grabas el producto en el mostrador y publicas cada semana. Quieres un primer corte listo en minutos y un proyecto que alguien pueda ajustar después.</p>
+      <p class="usa">Usas: <b>el borrador con subtítulos y el proyecto editable</b></p></article>
+  </div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+  <figure class="largo topo-sec"><img src="../assets/banner-grade-es.jpg" alt="Los pasos de editar conversando: pedido, plan con tiempos, aprobación, borrador, corrección y proyecto editable" loading="lazy" width="1400" height="788"></figure>
+  <hr class="risco">
+  <p class="kicker">Cómo funciona</p>
+  <h2>Cómo funciona, en 5 pasos</h2>
+  <p class="sub">Tú trabajas en los pasos 1, 3 y 4, siempre leyendo y diciendo sí o no. Cortar le toca a la IA.</p>
+  <div class="passos">
+    <article class="passo">
+      <header><span class="n">1</span><h3>Di qué mantener, qué quitar y qué conservar</h3></header>
+      <div class="quem"><span class="tag">Tú</span><p>Escribes el pedido: "mantén mi voz y el orden de los puntos; quita muletillas, frases repetidas y pausas que distraen; conserva las pausas que ayudan a entender".</p></div>
+      <div class="quem"><span class="tag ia">La IA</span><p>Transcribe la grabación y anota el tiempo de cada palabra.</p></div>
+      <p class="porque"><span>Por qué</span>"Mejora el video" no dice nada. Cuanto más claro sea el pedido, más fácil es revisar el plan.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">2</span><h3>Recibe el plan de edición con tiempos</h3></header>
+      <div class="quem"><span class="tag ia">La IA</span><p>Enumera cada cambio: desde qué segundo hasta cuál, qué sale y por qué. Todavía no ha cortado nada.</p></div>
+      <div class="quem"><span class="tag">Tú</span><p>Lees el plan como una lista de compras: puedes ver todo antes de pagar.</p></div>
+      <p class="porque"><span>Por qué</span>En el plan es donde atrapas el error, antes de que se convierta en corte.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">3</span><h3>Aprueba y recibe el borrador con subtítulos</h3></header>
+      <div class="quem"><span class="tag">Tú</span><p>Apruebas el plan y rechazas lo que esté mal ("el ítem 5 se queda").</p></div>
+      <div class="quem"><span class="tag ia">La IA</span><p>Hace el borrador y los subtítulos con los nuevos tiempos, destacando las palabras clave.</p></div>
+      <p class="porque"><span>Por qué</span>El corte sigue solo lo que aprobaste.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">4</span><h3>Pide una corrección puntual</h3></header>
+      <div class="quem"><span class="tag">Tú</span><p>Lo miras y pides una sola cosa: "devuelve la pausa después de esta frase; el resto queda igual".</p></div>
+      <div class="quem"><span class="tag ia">La IA</span><p>Deshace ese ítem, mantiene los demás cortes aprobados y ajusta los subtítulos.</p></div>
+      <p class="porque"><span>Por qué</span>Pedir "rehaz todo" tira a la basura las buenas decisiones que ya tomaste.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">5</span><h3>Abre el proyecto en tu editor</h3></header>
+      <div class="quem"><span class="tag ia">La IA</span><p>Entrega el proyecto con cada corte como un empalme y los subtítulos en un archivo aparte.</p></div>
+      <div class="quem"><span class="tag">Tú</span><p>Lo abres en el editor que ya usas, corriges un nombre en los subtítulos o adelantas un corte medio segundo.</p></div>
+      <p class="porque"><span>Por qué</span>El borrador es el comienzo del acabado, no el final.</p>
+    </article>
+  </div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+  <p class="kicker">Los 2 caminos</p>
+  <h2>El mismo método por dos caminos</h2>
+  <p class="sub">Puedes editar conversando con el plugin oficial de CapCut dentro de Codex, o con el kit, en tu computadora. Los pasos son los mismos. Lo que cambia es quién hace el corte y adónde va tu video.</p>
+  <div class="jeitos-l">
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Plugin de CapCut en Codex</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 450" role="img" aria-label="Diagrama del plugin: se instala con el prompt de la página de CapCut, inicias sesión en la cuenta, Codex planifica, CapCut hace el borrador y tú terminas en el editor de CapCut">
+<line class="lnk" x1="30" y1="76" x2="30" y2="374"/>
+<text class="lb" x="46" y="104">pega el prompt e inicia sesión</text>
+<text class="lb" x="46" y="210">tú apruebas el plan</text>
+<text class="lb" x="46" y="322">el video va a CapCut</text>
+<g class="nd" data-dwell="900" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · Instalar el plugin</text><text class="s" x="16" y="43">en la app de escritorio de Codex</text></g>
+<g class="nd wait" data-dwell="2600" data-checks="leyendo el pedido|armando el plan|plan listo ✓" data-pref="Codex:" transform="translate(30,124)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · Codex planifica</text><text class="s" x="16" y="43">plan con tiempos, espera tu sí</text></g>
+<g class="nd" data-dwell="1300" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · CapCut corta</text><text class="s" x="16" y="43">borrador con subtítulos</text></g>
+<g class="nd" data-dwell="1400" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · Terminas en CapCut</text><text class="s" x="16" y="43">proyecto editable</text></g>
+<text class="ping" x="180" y="436" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Camino 1</p>
+      <h3>El plugin oficial de CapCut en Codex</h3>
+      <p class="bom">Para quien ya edita en CapCut y usa la app de escritorio de Codex.</p>
+      <p>En la página de CapCut hay un texto de instalación para pegar en una tarea de Codex. Codex descarga las instrucciones del plugin, lo instala y pide que inicies sesión en tu cuenta de CapCut. A partir de ahí, Codex planifica y CapCut corta, subtitula y devuelve el proyecto para que lo termines en CapCut.</p>
+      <p class="analogia"><b>Como en el día a día:</b> llevas la ropa a una costurera de confianza. Marca con alfileres dónde va a ajustar y solo cose después de que te la pruebas. Pero la ropa se queda en su taller.</p>
+      <ul class="chips"><li>requiere cuenta de CapCut</li><li>el video va a su servicio</li><li>los límites y lo gratuito dependen de la cuenta y la región</li></ul>
+      <p class="origem">No probamos el plugin aquí: requiere la app de escritorio y una cuenta. Antes de instalar, pide a Codex que te muestre qué hace el archivo de instrucciones (el pedido está en el kit).</p>
+      </div>
+    </article>
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Kit en tu computadora</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 540" role="img" aria-label="Diagrama del kit: transcribe en la computadora, muestra el plan, tú apruebas y rechazas ítems, sale el borrador con subtítulos, pides una corrección y abres el proyecto en tu editor">
+<line class="lnk" x1="30" y1="76" x2="30" y2="474"/>
+<text class="lb" x="46" y="104">todo queda en tu computadora</text>
+<text class="lb" x="46" y="202">"el ítem 5 se queda"</text>
+<text class="lb" x="46" y="420">Shotcut, Kdenlive, DaVinci, Premiere</text>
+<g class="nd" data-dwell="800" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · Transcribir</text><text class="s" x="16" y="43">tiempo de cada palabra</text></g>
+<g class="nd wait" data-dwell="2400" data-checks="16 pausas|¿5 muletillas?|esperando tu sí" data-pref="plan:" transform="translate(30,118)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · Plan con tiempos</text><text class="s" x="16" y="43">nada cortado todavía</text></g>
+<g class="nd" data-dwell="1300" transform="translate(30,216)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · Borrador con subtítulos</text><text class="s" x="16" y="43">2:12 → 1:55, en 7 segundos</text></g>
+<g class="nd wait" data-dwell="2200" data-checks="devuelve la pausa|el resto igual|1:57 ✓" data-pref="corrección:" transform="translate(30,330)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · Corrección puntual</text><text class="s" x="16" y="43">cambia un solo ítem</text></g>
+<g class="nd" data-dwell="1400" transform="translate(30,446)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">5 · Proyecto editable</text><text class="s" x="16" y="43">en el editor que ya usas</text></g>
+<text class="ping" x="180" y="530" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Camino 2</p>
+      <h3>El kit, en tu computadora</h3>
+      <p class="bom">Para quien quiere el método gratis, sin cuenta nueva y sin enviar el video fuera.</p>
+      <p>Tu IA (Codex o Claude Code) usa una pequeña herramienta del kit: transcribe, arma el plan, espera tu sí, corta, subtitula, aplica la corrección puntual y exporta un proyecto que se abre en los editores más comunes.</p>
+      <p class="analogia"><b>Como en el día a día:</b> es la misma costurera, pero trabajando en tu casa. Marca con alfileres, te pruebas, cose, y la ropa nunca sale de tu armario.</p>
+      <ul class="chips"><li>gratis y abierto</li><li>el video no sale de la máquina</li><li>sirve en Codex y en Claude Code</li></ul>
+      <p class="origem">Probado en una grabación real de cámara, con los números en la sección Medido. El código está en el <a href="https://github.com/inematds/edita-conversando" target="_blank" rel="noopener">repositorio (en portugués)</a>.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th></th><th>Plugin de CapCut en Codex</th><th>Kit en tu computadora</th></tr></thead>
+    <tbody>
+      <tr><th>Plan con tiempos antes del corte</th><td>sí, si lo pides</td><td>sí, siempre (sin aprobación no corta)</td></tr>
+      <tr><th>Dónde queda el video</th><td>en el servicio de CapCut</td><td>en tu computadora</td></tr>
+      <tr><th>Necesitas</th><td>app de escritorio de Codex y cuenta de CapCut</td><td>Codex o Claude Code y un programa de video gratuito</td></tr>
+      <tr><th>Dónde terminas</th><td>en el editor de CapCut</td><td>Shotcut, Kdenlive, DaVinci Resolve o Premiere</td></tr>
+      <tr><th>Costo</th><td>depende de la cuenta y la región</td><td>gratis (la IA usa tu suscripción)</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+  <p class="kicker">Cuestiones importantes</p>
+  <h2>Dos preguntas antes de dejar que la IA corte</h2>
+  <div class="questao" id="plano">
+  <h3 class="q-tit"><span>1</span>¿Por qué el plan tiene que venir antes del corte?</h3>
+  <p class="sub">Porque la IA se equivoca de una forma que solo tú notas. En nuestra simulación, con una grabación real de 2 minutos y 12 segundos, el plan propuso 21 cambios. Cinco de ellos quitaban la palabra "um" como si fuera una vacilación.</p>
+  <figure class="largo m"><img src="../assets/plano-real.jpg" alt="El plan de edición real con los ítems de la palabra um marcados como rechazados" loading="lazy" width="1200" height="700"></figure>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Qué estaba mal</h3>
+      <p>En portugués, "um" es un artículo (como "un" en español o "a/an" en inglés): "um tornado", "um alerta", "um milagre". Si el corte se hubiera hecho directo, el video saldría diciendo "encontra tornado vindo", y solo lo verías después de publicarlo.</p>
+      <p class="medido">5 de 21 ítems rechazados en la aprobación, con menos de un minuto de lectura.</p>
+    </div>
+    <div class="bloco">
+      <h3>Qué permitió el plan</h3>
+      <p>Rechazar solo esos cinco y aprobar el resto. Las 16 pausas largas salieron y las frases quedaron enteras. Después de eso, el kit pasó a saber que "um" solo es una vacilación en inglés.</p>
+      <p class="medido">Borrador: 2:12 pasaron a 1:55, en 7 segundos de procesamiento.</p>
+    </div>
+  </div>
+  <p class="analogia"><b>Como en el día a día:</b> el presupuesto del mecánico. Lees ítem por ítem antes de autorizar y tachas lo que no tiene sentido. Nadie cambia la pieza antes de que lo veas.</p>
+  </div>
+
+  <div class="questao" id="correcao">
+  <h3 class="q-tit"><span>2</span>¿Y si el corte quedó bien, pero quitó una pausa que yo quería?</h3>
+  <p class="sub">Pasa: el corte queda técnicamente limpio, pero esa pausa le daba peso a la frase. La salida es pedir una corrección puntual, no rehacer la edición.</p>
+  <figure class="largo m"><img src="../assets/quadro-rascunho.jpg" alt="Fotograma del borrador con los subtítulos en la parte inferior" loading="lazy" width="960" height="540"></figure>
+  <div class="duas">
+    <div class="bloco">
+      <h3>El pedido</h3>
+      <p>"Devuelve la pausa justo después de 'eu levanto essa questão'. Mantén los demás cortes, mi voz y el orden. Los subtítulos siguen los nuevos tiempos."</p>
+    </div>
+    <div class="bloco">
+      <h3>Qué cambió</h3>
+      <p>Solo volvió esa pausa de 2,8 segundos. Los otros 15 cortes quedaron igual, y los subtítulos se rehicieron con los nuevos tiempos.</p>
+      <p class="medido">1:55 → 1:57. Cambió una decisión, las demás se quedaron.</p>
+    </div>
+  </div>
+  <p class="analogia"><b>Como en el día a día:</b> al probarte la ropa pides "suelta un dedo en la manga", y no "hazme otro traje".</p>
+  </div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+  <p class="kicker">Antes de instalar</p>
+  <h2>Qué necesitas tener, y qué no promete el kit</h2>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Necesitas</h3>
+      <ul class="lista sim">
+        <li><div><strong>Una computadora con Linux, macOS o Windows.</strong><span>Tu IA instala lo que falte (un programa de video gratuito y otro de transcripción), siempre pidiendo permiso.</span></div></li>
+        <li><div><strong>Codex o Claude Code.</strong><span>Son IAs que trabajan con archivos en tu computadora. Usan tu suscripción.</span></div></li>
+        <li><div><strong>Una grabación tuya.</strong><span>Funciona mejor con videos de una persona hablando, con pausas y repeticiones.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>El kit no promete</h3>
+      <ul class="lista">
+        <li><div><strong>Instalar el plugin de CapCut por ti.</strong><span>El kit explica el camino y pide revisar antes, pero no probamos el plugin.</span></div></li>
+        <li><div><strong>Acertar en todo por sí solo.</strong><span>Los subtítulos pueden fallar en nombres propios y términos técnicos. Para eso existen el plan y el proyecto editable.</span></div></li>
+        <li><div><strong>Encontrar frases repetidas alejadas entre sí.</strong><span>Compara frases vecinas, que es donde suele estar la repetición.</span></div></li>
+        <li><div><strong>Hacer cortes creativos (B-roll, efectos).</strong><span>El foco es limpiar el habla. Para estilo e imágenes de apoyo, mira el kit <a href="https://inematds.github.io/claude-edita-seu-video/guia/" target="_blank" rel="noopener">O Claude edita seu vídeo (en portugués)</a>.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+  <p class="kicker">En la práctica</p>
+  <h2>Para empezar, pega este pedido en tu IA</h2>
+  <ol class="tres">
+    <li><p>Abre <a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a> o <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> en la carpeta donde está tu video.</p></li>
+    <li><p>Pega el pedido. La IA lee el kit, transcribe el video y te muestra el plan. No corta nada antes de tu sí.</p></li>
+    <li><p>Lee el plan, rechaza lo que esté mal y aprueba. Mira el borrador y, si hace falta, pide una corrección puntual.</p></li>
+  </ol>
+  <div class="pedido">
+    <div class="pedido-barra">
+      <p>El texto es para la IA. No necesitas entenderlo, solo copiarlo.</p>
+      <button class="btn" id="copiar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copiar el pedido</span></button>
+    </div>
+<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/edita-conversando (el README, prompts/PROMPTS.md y ferramentas/editar.py). Quiero editar el video que está en esta carpeta conversando contigo. Pregúntame qué quiero MANTENER (mi voz, el orden de los puntos), QUITAR (muletillas, frases repetidas, pausas que distraen) y CONSERVAR (pausas que ayudan a entender) y qué palabras destacar en los subtítulos. Dime qué hay que instalar (ffmpeg y una transcripción con tiempos por palabra) e instálalo solo con mi sí. Después transcribe, ejecuta el paso "plano" y muéstrame el plan de edición con el tiempo de cada cambio, en lenguaje sencillo. NO cortes nada antes de que yo apruebe. Con la aprobación: haz el borrador con subtítulos, acepta correcciones puntuales sin tocar el resto y exporta el proyecto para el editor que yo use.</pre>
+  </div>
+  <span class="vh" id="aviso" role="status" aria-live="polite"></span>
+  <div class="cartoes3">
+    <div class="bloco"><h3>¿Solo quieres entender, sin instalar?</h3><p class="mut">Los dos flujos animados de arriba y las dos preguntas son toda la explicación. Los planes reales de la simulación están en la carpeta de <a href="https://github.com/inematds/edita-conversando/tree/main/exemplos/simulacao" target="_blank" rel="noopener">ejemplos (en portugués)</a>.</p></div>
+    <div class="bloco"><h3>¿Dónde se descarga?</h3><p class="mut">No hay instalador: es una pequeña herramienta en Python. <a href="https://github.com/inematds/edita-conversando/archive/refs/heads/main.zip">Descarga el ZIP del kit</a> o mira el <a href="https://github.com/inematds/edita-conversando" target="_blank" rel="noopener">repositorio (en portugués)</a>.</p></div>
+    <div class="bloco"><h3>¿Es técnico?</h3><p class="mut">Los comandos, las pruebas y los límites están en el <a href="https://github.com/inematds/edita-conversando#readme" target="_blank" rel="noopener">README (en portugués)</a>.</p></div>
+  </div>
+</div></div></section>
+
+<section id="video"><div class="wrap">
+  <p class="kicker">Videos</p>
+  <h2>¿Prefieres mirar?</h2>
+  <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+  <p class="sub">Los videos de este kit se están preparando y aparecerán aquí en cuanto salgan.</p>
+</div></section>
+
+<section id="prova"><div class="wrap">
+  <p class="kicker">Medido</p>
+  <h2>Medido en una grabación de verdad</h2>
+  <div class="numeros">
+    <div class="numero"><b>2:12 → 1:57</b><span>una grabación de cámara sin guion, después de la aprobación y de la corrección puntual.</span></div>
+    <div class="numero"><b>5 de 21</b><span>ítems del plan estaban mal (la palabra "um") y se rechazaron antes del corte.</span></div>
+    <div class="numero"><b>7 s</b><span>para cortar, subtitular y armar el borrador, después de la transcripción.</span></div>
+    <div class="numero"><b>14</b><span>pruebas del kit superadas, incluido un video cortado de verdad.</span></div>
+  </div>
+  <p class="sub">Simulación hecha el 27/11/2026, en una computadora con tarjeta gráfica, con transcripción local. El plugin de CapCut no entró en esta medición. La apertura del proyecto en los editores no se probó en esta máquina.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+  <p class="kicker">Preguntas</p>
+  <h2>Preguntas antes de empezar</h2>
+  <div class="faq">
+    <details><summary>¿Necesito saber programar?</summary><p>No. Pegas el pedido, lees el plan y dices sí o no. La IA ejecuta la herramienta.</p></details>
+    <details><summary>¿Cuesta algo?</summary><p>El kit es gratis y abierto. La IA trabaja con tu suscripción de Codex o de Claude. Los programas de video utilizados son gratuitos.</p></details>
+    <details><summary>¿Necesito CapCut?</summary><p>No. El kit aplica el método sin él. Si ya usas CapCut, el plugin oficial en Codex es el otro camino.</p></details>
+    <details><summary>¿Los subtítulos salen bien?</summary><p>Casi todos. Los nombres propios y términos técnicos pueden salir mal, así que revisa los subtítulos en el editor antes de publicar.</p></details>
+    <details><summary>¿Sirve en inglés o en español?</summary><p>Sí. La lista de vacilaciones cambia según el idioma: en portugués, "um" no entra, porque es un artículo (como "un").</p></details>
+  </div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+  <h2>Y tú: ¿cuánto de tu semana se va en cortar pausas?</h2>
+  <p>Ven a contarlo y a ver otros kits gratis en <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, directo en internet.</p>
+  <div class="cta"><a class="btn" href="#comecar">Ir al pedido</a></div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Editar conversando · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/edita-conversando" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+
+<script>
+(function(){
+  /* tema: sai do topo e vai para o rodapé */
+  var K='edita-conversando-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? 'Tema oscuro' : 'Tema claro'; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  /* copiar o pedido: cópia direta primeiro (funciona com a página aberta como arquivo), depois a área de transferência */
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent='Copiado'; av.textContent='Pedido copiado.'; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent='Selecciona el texto y cópialo'; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);   /* se o navegador não responder, deixa o texto selecionado */
+    }else{ falhou(); }
+  });
+})();
+</script>
+<script>
+/* Diagramas: um único loop rAF, pausado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MOVE=650, PAUSA_FIM=1600;
+  var LBL={pausar:'Pausar',repetir:'Repetir'};
+  var diags=[].slice.call(document.querySelectorAll('[data-diag]')).map(function(el){
+    var svg=el.querySelector('svg'),nds=[].slice.call(svg.querySelectorAll('.nd')),tok=svg.querySelector('.tok'),ring=svg.querySelector('.ring'),ping=svg.querySelector('[data-ping]'),btn=el.querySelector('[data-btn]');
+    var pts=nds.map(function(n){var m=/translate\(([\d.]+),([\d.]+)\)/.exec(n.getAttribute('transform'));return{x:+m[1],y:+m[2]+28,dw:+(n.getAttribute('data-dwell')||900),ck:(n.getAttribute('data-checks')||'').split('|').filter(Boolean),pref:n.getAttribute('data-pref')||''}});
+    var tl=[],acc=0;pts.forEach(function(p,i){if(i>0){tl.push({k:'m',a:i-1,b:i,t0:acc,t1:acc+MOVE});acc+=MOVE}tl.push({k:'d',i:i,t0:acc,t1:acc+p.dw});acc+=p.dw});
+    var d={el:el,nds:nds,tok:tok,ring:ring,ping:ping,btn:btn,pts:pts,tl:tl,total:acc+PAUSA_FIM,t:0,vis:false,play:!reduz,fim:false};
+    btn.onclick=function(){if(d.fim||reduz){d.t=0;d.fim=false;d.play=true}else d.play=!d.play;btn.textContent=d.play?LBL.pausar:LBL.repetir;if(reduz&&d.play)reduzFinal(d,true);kick()};
+    if(reduz){btn.textContent=LBL.repetir;reduzFinal(d)}else desenha(d,0);
+    return d});
+  function reduzFinal(d,toca){if(toca){d.play=true;return}var p=d.pts[d.pts.length-1];d.nds.forEach(function(n){n.classList.add('on')});d.tok.setAttribute('cx',p.x);d.tok.setAttribute('cy',p.y);d.ping.textContent='';d.play=false}
+  function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+  function desenha(d,t){
+    var seg=null;for(var i=0;i<d.tl.length;i++){if(t>=d.tl[i].t0&&t<d.tl[i].t1){seg=d.tl[i];break}}
+    var x,y,ativo,txt='',anel=0;
+    if(!seg){var p=d.pts[d.pts.length-1];x=p.x;y=p.y;ativo=d.pts.length-1}
+    else if(seg.k==='m'){var a=d.pts[seg.a],b=d.pts[seg.b],f=ease((t-seg.t0)/(seg.t1-seg.t0));x=a.x;y=a.y+(b.y-a.y)*f;ativo=seg.a}
+    else{var q=d.pts[seg.i];x=q.x;y=q.y;ativo=seg.i;if(q.ck.length){var fr=(t-seg.t0)/(seg.t1-seg.t0),k=Math.min(q.ck.length-1,Math.floor(fr*q.ck.length));txt=q.pref+' '+q.ck[k];anel=(fr*q.ck.length)%1}}
+    d.nds.forEach(function(n,j){n.classList.toggle('on',j<=ativo)});
+    d.tok.setAttribute('cx',x);d.tok.setAttribute('cy',y);
+    d.ring.setAttribute('cx',x);d.ring.setAttribute('cy',y);d.ring.setAttribute('r',10+anel*22);d.ring.style.opacity=anel?(1-anel)*.8:0;
+    d.ping.textContent=txt;
+  }
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){diags.forEach(function(d){if(d.el===e.target)d.vis=e.isIntersecting})});kick()},{threshold:.15}):null;
+  diags.forEach(function(d){if(io)io.observe(d.el);else d.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&diags.some(function(d){return d.vis&&d.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult);ult=now;var algum=false;
+    diags.forEach(function(d){if(!d.vis||!d.play)return;algum=true;d.t+=dt;if(d.t>=d.total){d.t=0}desenha(d,d.t)});
+    if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
