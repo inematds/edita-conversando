@@ -6,14 +6,14 @@
 
 ## Qué es
 
-Un kit gratuito para editar tu grabación conversando con la IA, sin perder el control. Es para quien se graba hablando
+Un kit gratuito para editar tu grabación conversando con la IA, sin perder el control. Es para quien graba hablando
 a la cámara (creador, profesor, pequeño negocio) y pierde horas cortando pausas y frases repetidas. La IA muestra un plan
-con el tiempo de cada corte, tú apruebas punto por punto, recibes el borrador con subtítulos, pides una corrección puntual
-y abres el proyecto en tu editor. Necesitas una computadora y Codex o Claude Code; el video no sale de tu máquina.
+con el tiempo de cada corte, tú apruebas punto por punto, recibes el borrador con subtítulos, pides una corrección puntual y abres el
+proyecto en tu editor. Necesitas una computadora y Codex o Claude Code; el video no sale de tu máquina.
 
-Grabas, hablas con pausas y repites frases, y la edición se come tu noche. Ahora puedes **pedir la edición en lenguaje natural**:
-el agente te muestra un **plan con tiempos antes de cortar**, tú lo apruebas, recibes el borrador con subtítulos, pides
-**una corrección puntual** y abres el **proyecto editable** para el ajuste final. Es el método del plugin oficial de CapCut para
+Grabas, hablas con pausas y repites frases, y la edición se te come la noche. Ahora puedes **pedir la edición en lenguaje natural**:
+el agente te muestra un **plan con tiempos antes de cortar**, tú apruebas, recibes el borrador con subtítulos, pides **una
+corrección puntual** y abres el **proyecto editable** para el ajuste final. Es el método del plugin oficial de CapCut para
 Codex, y este kit hace lo mismo **gratis, en tu computadora**, con cualquier agente (Codex, Claude Code) o a mano.
 
 ## 📖 Guía de uso
@@ -28,32 +28,32 @@ Guía completa (landing + paso a paso): **https://inematds.github.io/edita-conve
 | 2. Plan | lees el plan con tiempos | `editar.py plano` → `plano.md` (pausas, muletillas, frases repetidas, con motivo) — **nada cortado** |
 | 3. Aprobación | apruebas, rechazas lo que esté mal | `editar.py aprovar --recusar 5,9` → `aplicar` → borrador + subtítulos con resaltado |
 | 4. Revisión puntual | pides UN cambio | `editar.py revisar --restaurar-depois "trecho"` → solo vuelve ese elemento |
-| 5. Proyecto editable | abres en el editor y ajustas a mano | `editar.py exportar` → `projeto.mlt` (Shotcut/Kdenlive) + `projeto.edl` (DaVinci/Premiere) + `.srt` |
+| 5. Proyecto editable | lo abres en el editor y ajustas a mano | `editar.py exportar` → `projeto.mlt` (Shotcut/Kdenlive) + `projeto.edl` (DaVinci/Premiere) + `.srt` |
 
-Prompts listos para cada paso: [`prompts/PROMPTS.md`](prompts/PROMPTS.md) (en portugués).
+Prompts listos para cada paso (en portugués): [`prompts/PROMPTS.md`](prompts/PROMPTS.md).
 
 ## Empieza pegando esto en tu agente (abierto en la carpeta del video)
 
 ```text
 Leia o repositório https://github.com/inematds/edita-conversando (README, prompts/PROMPTS.md e ferramentas/editar.py).
-Copie ferramentas/editar.py para esta pasta. Transcreva o meu vídeo com tempo por palavra (Whisper local, saída words.json),
+Copie ferramentas/editar.py para esta pasta. Transcreva o meu vídeo com tempo por palavra (Whisper local, saída JSON com segments[].words),
 rode o passo "plano" e me mostre o plano.md. NÃO corte nada até eu aprovar.
 ```
 
 ## La simulación real (27/11/2026)
 
-Grabación de cámara de 2:12, sin guion, sobre una alerta de tornado (hablada en portugués):
+Grabación de cámara de 2:12, sin guion, hablando de una alerta de tornado:
 
 | etapa | resultado |
 |---|---|
 | plan propuesto | 21 cambios: 16 pausas (0,6 a 2,9 s) y 5 "muletillas" |
-| aprobación | las 5 "muletillas" eran **"um"**, que en portugués es el artículo "un" ("um tornado", "um alerta") → **rechazadas** |
+| aprobación | las 5 "muletillas" eran **"um"**, que en portugués es un artículo ("un"), como en "um tornado", "um alerta" → **rechazadas** |
 | borrador v1 | **2:12,5 → 1:55,1** (−17,5 s), subtítulos con resaltado, 7 s de procesamiento |
-| revisión puntual | "devolve a pausa depois de *eu levanto essa questão*" (devuelve la pausa que viene después de esa frase) → solo volvió ese elemento → 1:57,4 |
+| revisión puntual | "devolve a pausa depois de *eu levanto essa questão*" ("devuelve la pausa después de *yo planteo esta cuestión*") → solo volvió ese elemento → 1:57,4 |
 | proyecto editable | 16 fragmentos en `projeto.mlt` y `projeto.edl`, subtítulos `.srt` |
 
-Si el corte hubiera sido automático, sin plan, el video habría perdido cinco "um" en medio de las frases. **Por eso el plan
-va antes del corte.** El kit se corrigió después de esto (v0.1.1: "um" solo cuenta como muletilla en inglés). Todo en
+Si el corte fuera automático, sin plan, el video habría perdido cinco "um" en medio de las frases. **Por eso el plan
+viene antes del corte.** El kit se corrigió después de esto (v0.1.1: "um" solo cuenta como muletilla en inglés). Todo en
 [`exemplos/simulacao/`](exemplos/simulacao/) (en portugués).
 
 ## Instalación técnica
@@ -66,7 +66,7 @@ va antes del corte.** El kit se corrigió después de esto (v0.1.1: "um" solo cu
 ### Pruebas
 
 `python3 -m unittest discover -s tests` → 14 pruebas (plan, aprobación, rechazo, revisión que cambia un solo elemento, subtítulos que
-acompañan el corte, resaltado, proyecto MLT/EDL y un video real generado y cortado con ffmpeg).
+siguen el corte, resaltado, proyecto MLT/EDL y un video de verdad generado y cortado con ffmpeg).
 
 ### Comandos
 
@@ -82,7 +82,7 @@ Transcripción con tiempo por palabra (ejemplo con Whisper): `whisper bruto.mp4 
 
 ## El proceso, de principio a fin
 
-1. 🧠 Tú: el pedido (mantener, quitar, preservar) — `prompts/PROMPTS.md` §1.
+1. 🧠 Tú: el pedido (mantener, quitar, preservar) — `prompts/PROMPTS.md` §1 (en portugués).
 2. ⚙️ Transcripción con tiempo por palabra → `words.json`.
 3. ⚙️ `editar.py plano` → `plano.md` (nada cortado).
 4. 🧠 Tú: `editar.py aprovar [--recusar …]`.
@@ -93,6 +93,6 @@ Transcripción con tiempo por palabra (ejemplo con Whisper): `whisper bruto.mp4 
 ## Límites
 
 Ver [`LIMITES.md`](LIMITES.md) (en portugués): el plugin de CapCut no se probó aquí; la apertura del `.mlt`/`.edl` en los editores
-no se probó en esta máquina; el detector de frases repetidas solo revisa frases vecinas.
+no se probó en esta máquina; el detector de frases repetidas solo revisa frases vecinas (una repetición dentro de la misma frase pasa sin detectarse); el proyecto .mlt/.edl es para editores de computadora, no se abre en CapCut.
 
 Licencia MIT · contenido abierto y gratuito de **[inema.club](https://inema.club)**.

@@ -36,7 +36,7 @@ Prompts prontos de cada passo: [`prompts/PROMPTS.md`](prompts/PROMPTS.md).
 
 ```text
 Leia o repositório https://github.com/inematds/edita-conversando (README, prompts/PROMPTS.md e ferramentas/editar.py).
-Copie ferramentas/editar.py para esta pasta. Transcreva o meu vídeo com tempo por palavra (Whisper local, saída words.json),
+Copie ferramentas/editar.py para esta pasta. Transcreva o meu vídeo com tempo por palavra (Whisper local, saída JSON com segments[].words),
 rode o passo "plano" e me mostre o plano.md. NÃO corte nada até eu aprovar.
 ```
 
@@ -93,6 +93,6 @@ Transcrição com tempo por palavra (exemplo com Whisper): `whisper bruto.mp4 --
 ## Limites
 
 Ver [`LIMITES.md`](LIMITES.md): o plugin do CapCut não foi testado aqui; a abertura do `.mlt`/`.edl` nos editores
-não foi testada nesta máquina; o detector de frase repetida só olha frases vizinhas.
+não foi testada nesta máquina; o detector de frase repetida só olha frases vizinhas (repetição dentro da mesma frase passa); o projeto .mlt/.edl é para editor de computador, não abre no CapCut.
 
 Licença MIT · conteúdo aberto e gratuito do **[inema.club](https://inema.club)**.
