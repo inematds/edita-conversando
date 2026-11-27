@@ -35,9 +35,9 @@ Prompts listos para cada paso (en portugués): [`prompts/PROMPTS.md`](prompts/PR
 ## Empieza pegando esto en tu agente (abierto en la carpeta del video)
 
 ```text
-Leia o repositório https://github.com/inematds/edita-conversando (README, prompts/PROMPTS.md e ferramentas/editar.py).
-Copie ferramentas/editar.py para esta pasta. Transcreva o meu vídeo com tempo por palavra (Whisper local, saída JSON com segments[].words),
-rode o passo "plano" e me mostre o plano.md. NÃO corte nada até eu aprovar.
+Lee el repositorio https://github.com/inematds/edita-conversando (README, prompts/PROMPTS.md y ferramentas/editar.py).
+Copia ferramentas/editar.py en esta carpeta. Transcribe mi video con tiempo por palabra (Whisper local, salida JSON con segments[].words, --lingua es para español),
+ejecuta el paso "plano" y muéstrame plano.md. NO cortes nada hasta que yo apruebe.
 ```
 
 ## La simulación real (27/11/2026)
@@ -48,12 +48,12 @@ Grabación de cámara de 2:12, sin guion, hablando de una alerta de tornado:
 |---|---|
 | plan propuesto | 21 cambios: 16 pausas (0,6 a 2,9 s) y 5 "muletillas" |
 | aprobación | las 5 "muletillas" eran **"um"**, que en portugués es un artículo ("un"), como en "um tornado", "um alerta" → **rechazadas** |
-| borrador v1 | **2:12,5 → 1:55,1** (−17,5 s), subtítulos con resaltado, 7 s de procesamiento |
-| revisión puntual | "devolve a pausa depois de *eu levanto essa questão*" ("devuelve la pausa después de *yo planteo esta cuestión*") → solo volvió ese elemento → 1:57,4 |
-| proyecto editable | 16 fragmentos en `projeto.mlt` y `projeto.edl`, subtítulos `.srt` |
+| borrador v1 | **2:12,5 → 1:55,4** (−17,1 s), subtítulos con resaltado, 8 s de procesamiento |
+| revisión puntual | "devolve a pausa depois de *eu levanto essa questão*" ("devuelve la pausa después de *yo planteo esta cuestión*") → solo volvió ese elemento → 1:57,7 |
+| proyecto editable | 15 fragmentos en `projeto.mlt` y `projeto.edl`, subtítulos `.srt` |
 
 Si el corte fuera automático, sin plan, el video habría perdido cinco "um" en medio de las frases. **Por eso el plan
-viene antes del corte.** El kit se corrigió después de esto (v0.1.1: "um" solo cuenta como muletilla en inglés). Todo en
+viene antes del corte.** El kit se corrigió después de esto (v0.1.1: "um" solo cuenta como muletilla en inglés; v0.1.2: un elemento rechazado queda protegido de cualquier otro corte — en la 1.ª ronda una pausa aprobada dentro del "um" se llevó la palabra; los números son de la ronda corregida). Todo en
 [`exemplos/simulacao/`](exemplos/simulacao/) (en portugués).
 
 ## Instalación técnica
@@ -65,7 +65,7 @@ viene antes del corte.** El kit se corrigió después de esto (v0.1.1: "um" solo
 
 ### Pruebas
 
-`python3 -m unittest discover -s tests` → 14 pruebas (plan, aprobación, rechazo, revisión que cambia un solo elemento, subtítulos que
+`python3 -m unittest discover -s tests` → 15 pruebas (elemento rechazado protegido de otros cortes, plan, aprobación, rechazo, revisión que cambia un solo elemento, subtítulos que
 siguen el corte, resaltado, proyecto MLT/EDL y un video de verdad generado y cortado con ffmpeg).
 
 ### Comandos

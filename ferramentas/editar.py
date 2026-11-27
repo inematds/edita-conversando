@@ -144,9 +144,33 @@ def montar_plano(ps: list[Palavra], pausa_max: float = 0.6, respiro: float = 0.4
     return itens
 
 
-def cortes_ativos(plano: dict) -> list[tuple[float, float]]:
+def _protegidos(plano: dict) -> list[tuple[float, float]]:
+    """Trechos que o dono mandou manter (item recusado ou restaurado). Nenhum outro corte pode entrar neles:
+    uma pausa calculada sem a palavra recusada não pode levar a palavra junto (caso real: "um tornado")."""
     return sorted((it["ini"], it["fim"]) for it in plano["itens"]
-                  if it["status"] in ("proposto", "aprovado") and it["fim"] > it["ini"])
+                  if it["status"] in ("recusado", "restaurado") and it.get("tipo") != "pausa")
+
+
+def cortes_ativos(plano: dict) -> list[tuple[float, float]]:
+    out = []
+    prot = _protegidos(plano)
+    for it in plano["itens"]:
+        if it["status"] not in ("proposto", "aprovado") or it["fim"] <= it["ini"]:
+            continue
+        partes = [(it["ini"], it["fim"])]
+        for pa, pb in prot:
+            novo = []
+            for a, b in partes:
+                if pb <= a or pa >= b:
+                    novo.append((a, b))
+                    continue
+                if a < pa:
+                    novo.append((a, pa))
+                if pb < b:
+                    novo.append((pb, b))
+            partes = novo
+        out += [(a, b) for a, b in partes if b - a > 0.04]
+    return sorted(out)
 
 
 def trechos_mantidos(plano: dict) -> list[tuple[float, float]]:
@@ -180,8 +204,12 @@ def plano_md(plano: dict) -> str:
          f"Status: **{'APROVADO' if plano.get('aprovado') else 'aguardando sua aprovação'}** · versão {plano.get('versao', 1)}",
          f"Antes {hms(dur)} · depois {hms(fica)} · sai {hms(dur - fica)} ({len(cortes_ativos(plano))} mudanças ativas)", "",
          "| # | tempo | tipo | o que muda | por quê | status |", "|---|---|---|---|---|---|"]
+    prot = _protegidos(plano)
     for it in plano["itens"]:
-        l.append(f"| {it['id']} | {hms(it['ini'])}–{hms(it['fim'])} | {it['tipo']} | {it['texto'][:60]} | {it['motivo']} | {it['status']} |")
+        st = it["status"]
+        if st in ("proposto", "aprovado") and any(a <= it["ini"] and it["fim"] <= b for a, b in prot):
+            st += " · sem efeito (dentro de um item recusado)"
+        l.append(f"| {it['id']} | {hms(it['ini'])}–{hms(it['fim'])} | {it['tipo']} | {it['texto'][:60]} | {it['motivo']} | {st} |")
     l += ["", "Para aprovar: `python3 editar.py aprovar plano.json` (ou `--recusar 3,7` para manter itens).",
           "Para revisar depois: `python3 editar.py revisar plano.json --restaurar N`."]
     return "\n".join(l) + "\n"

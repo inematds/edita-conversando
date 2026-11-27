@@ -48,12 +48,12 @@ Gravação de câmera de 2:12, sem roteiro, falando de um alerta de tornado:
 |---|---|
 | plano proposto | 21 mudanças: 16 pausas (0,6 a 2,9 s) e 5 "muletas" |
 | aprovação | as 5 "muletas" eram o artigo **"um"** ("um tornado", "um alerta") → **recusadas** |
-| rascunho v1 | **2:12,5 → 1:55,1** (−17,5 s), legenda com destaque, 7 s de processamento |
-| revisão pontual | "devolve a pausa depois de *eu levanto essa questão*" → só esse item voltou → 1:57,4 |
-| projeto editável | 16 trechos em `projeto.mlt` e `projeto.edl`, legenda `.srt` |
+| rascunho v1 | **2:12,5 → 1:55,4** (−17,1 s), legenda com destaque, 8 s de processamento |
+| revisão pontual | "devolve a pausa depois de *eu levanto essa questão*" → só esse item voltou → 1:57,7 |
+| projeto editável | 15 trechos em `projeto.mlt` e `projeto.edl`, legenda `.srt` |
 
 Se o corte fosse automático, sem plano, o vídeo teria perdido cinco "um" no meio das frases. **É por isso que o plano
-vem antes do corte.** O kit foi corrigido depois disso (v0.1.1: "um" só conta como muleta em inglês). Tudo em
+vem antes do corte.** O kit foi corrigido depois disso: na 0.1.1 "um" só conta como muleta em inglês, e na 0.1.2 um item recusado fica protegido de qualquer outro corte (na 1ª rodada, uma pausa aprovada que caía dentro do "um" levou a palavra junto; os números acima são da rodada corrigida). Tudo em
 [`exemplos/simulacao/`](exemplos/simulacao/).
 
 ## Instalação técnica
@@ -65,7 +65,7 @@ vem antes do corte.** O kit foi corrigido depois disso (v0.1.1: "um" só conta c
 
 ### Testes
 
-`python3 -m unittest discover -s tests` → 14 testes (plano, aprovação, recusa, revisão que muda um item só, legenda que
+`python3 -m unittest discover -s tests` → 15 testes (item recusado protegido de outro corte, plano, aprovação, recusa, revisão que muda um item só, legenda que
 acompanha o corte, destaque, projeto MLT/EDL e um vídeo de verdade gerado e cortado pelo ffmpeg).
 
 ### Comandos

@@ -114,6 +114,19 @@ class TesteEditar(unittest.TestCase):
         self.assertEqual([x for x in E.montar_plano(ps) if x["tipo"] == "muleta"], [])
         self.assertEqual(len([x for x in E.montar_plano(ps, lingua="en") if x["tipo"] == "muleta"]), 1)
 
+    def test_recusar_palavra_protege_contra_pausa_vizinha(self):
+        # caso real: "encontra um tornado" com "um" marcado como muleta (lista em inglês) e uma "pausa" calculada
+        # sem o "um" por cima dele. Recusar o "um" tem que mantê-lo no rascunho, mesmo com a pausa aprovada.
+        ps = [E.Palavra("encontra", 0.0, 0.5), E.Palavra("um", 1.0, 1.2), E.Palavra("tornado", 1.7, 2.2)]
+        itens = E.montar_plano(ps, lingua="en")
+        um = [x for x in itens if x["tipo"] == "muleta"][0]
+        self.assertTrue(any(x["tipo"] == "pausa" and x["ini"] < um["fim"] and x["fim"] > um["ini"] for x in itens))
+        for x in itens:
+            x["status"] = "recusado" if x is um else "aprovado"
+        pl = {"duracao": 2.5, "itens": itens}
+        bl = E.blocos_legenda(ps, E.trechos_mantidos(pl))
+        self.assertIn("um", " ".join(" ".join(b[2]) for b in bl))
+
     def test_ass_destaca_termo(self):
         bl = [(0.0, 1.0, ["Segundo,", "automatize", "o", "repetido."])]
         a = E.ass(bl, ["o repetido"])

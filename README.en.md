@@ -37,9 +37,9 @@ Ready-made prompts for each step: [`prompts/PROMPTS.md`](prompts/PROMPTS.md) (in
 ## Start by pasting this into your agent (opened in the video folder)
 
 ```text
-Leia o repositório https://github.com/inematds/edita-conversando (README, prompts/PROMPTS.md e ferramentas/editar.py).
-Copie ferramentas/editar.py para esta pasta. Transcreva o meu vídeo com tempo por palavra (Whisper local, saída JSON com segments[].words),
-rode o passo "plano" e me mostre o plano.md. NÃO corte nada até eu aprovar.
+Read the repository https://github.com/inematds/edita-conversando (README, prompts/PROMPTS.md and ferramentas/editar.py).
+Copy ferramentas/editar.py into this folder. Transcribe my video with word-level timestamps (local Whisper, JSON output with segments[].words, --lingua en for English),
+run the "plano" step and show me plano.md. Do NOT cut anything until I approve.
 ```
 
 ## The real simulation (27/11/2026)
@@ -50,13 +50,13 @@ A 2:12 camera recording in Portuguese, unscripted, talking about a tornado warni
 |---|---|
 | proposed plan | 21 changes: 16 pauses (0.6 to 2.9 s) and 5 "filler words" |
 | approval | the 5 "filler words" were **"um"**, which in Portuguese is the article "a" ("um tornado", "um alerta") → **rejected** |
-| draft v1 | **2:12.5 → 1:55.1** (−17.5 s), captions with highlights, 7 s of processing |
-| targeted revision | "devolve a pausa depois de *eu levanto essa questão*" (put back the pause after that phrase) → only that item came back → 1:57.4 |
-| editable project | 16 segments in `projeto.mlt` and `projeto.edl`, `.srt` captions |
+| draft v1 | **2:12.5 → 1:55.4** (−17.1 s), captions with highlights, 8 s of processing |
+| targeted revision | "devolve a pausa depois de *eu levanto essa questão*" (put back the pause after that phrase) → only that item came back → 1:57.7 |
+| editable project | 15 segments in `projeto.mlt` and `projeto.edl`, `.srt` captions |
 
 Had the cut been automatic, with no plan, the video would have lost five instances of "um" in the middle of sentences.
 **That is why the plan comes before the cut.** The kit was fixed after this (v0.1.1: "um" only counts as a filler word
-in English). Everything is in [`exemplos/simulacao/`](exemplos/simulacao/) (in Portuguese).
+in English; v0.1.2: a rejected item is protected from any other cut — in the first run an approved pause inside the "um" took the word with it; the numbers are from the corrected run). Everything is in [`exemplos/simulacao/`](exemplos/simulacao/) (in Portuguese).
 
 ## Technical installation
 
@@ -67,7 +67,7 @@ in English). Everything is in [`exemplos/simulacao/`](exemplos/simulacao/) (in P
 
 ### Tests
 
-`python3 -m unittest discover -s tests` → 14 tests (plan, approval, rejection, revision that changes only one item,
+`python3 -m unittest discover -s tests` → 15 tests (rejected item protected from other cuts, plan, approval, rejection, revision that changes only one item,
 captions that follow the cut, highlighting, MLT/EDL project and a real video generated and cut by ffmpeg).
 
 ### Commands

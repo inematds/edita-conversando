@@ -1,7 +1,7 @@
 # Plano de edição — bruto.mp4
 
 Status: **APROVADO** · versão 1
-Antes 02:12.50 · depois 01:54.99 · sai 00:17.51 (16 mudanças ativas)
+Antes 02:12.50 · depois 01:55.41 · sai 00:17.09 (15 mudanças ativas)
 
 | # | tempo | tipo | o que muda | por quê | status |
 |---|---|---|---|---|---|
@@ -10,7 +10,7 @@ Antes 02:12.50 · depois 01:54.99 · sai 00:17.51 (16 mudanças ativas)
 | 3 | 00:30.77–00:31.27 | pausa | …acontecer no sul do Brasil. ⏸ 0.9 s | pausa de 0.9 s entre frases; fica 0.45 s | aprovado |
 | 4 | 00:40.33–00:41.05 | pausa | …a gente faz todo dia. ⏸ 1.2 s | pausa de 1.2 s entre frases; fica 0.45 s | aprovado |
 | 5 | 00:50.70–00:51.32 | muleta | um | muleta sem sentido | recusado |
-| 6 | 00:50.80–00:51.22 | pausa | …tem que fazer quando encontra ⏸ 0.6 s | pausa de 0.6 s no meio da frase; fica 0.20 s | aprovado |
+| 6 | 00:50.80–00:51.22 | pausa | …tem que fazer quando encontra ⏸ 0.6 s | pausa de 0.6 s no meio da frase; fica 0.20 s | aprovado · sem efeito (dentro de um item recusado) |
 | 7 | 00:53.56–00:55.40 | pausa | …tornado vindo na direção dela? ⏸ 2.3 s | pausa de 2.3 s entre frases; fica 0.45 s | aprovado |
 | 8 | 01:01.28–01:02.35 | pausa | …estar na mente das pessoas. ⏸ 1.5 s | pausa de 1.5 s entre frases; fica 0.45 s | aprovado |
 | 9 | 01:06.36–01:06.44 | muleta | um | muleta sem sentido | recusado |
